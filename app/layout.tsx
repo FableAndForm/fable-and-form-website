@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Fable & Form — Ideas into useful inventions",
   description:
-    "An independent technology and product studio building useful software, digital experiences and secure systems.",
+    "An independent technology and product venture building useful digital products, thoughtful software and secure systems.",
   metadataBase: new URL("https://fableandform.xyz"),
   openGraph: {
     title: "Fable & Form",
