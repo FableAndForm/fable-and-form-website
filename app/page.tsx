@@ -77,7 +77,7 @@ export default function Home() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape") setMenuOpen(false);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -96,7 +96,7 @@ export default function Home() {
           <span className="brand-name">FABLE <i>&</i> FORM</span>
         </a>
 
-        <nav id="mobile-navigation" className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation" aria-hidden={!menuOpen && typeof window !== "undefined" && window.matchMedia("(max-width: 650px)").matches}>
+        <nav id="mobile-navigation" className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#work" onClick={closeMenu}>Products</a>
           <a href="#services" onClick={closeMenu}>What we do</a>
