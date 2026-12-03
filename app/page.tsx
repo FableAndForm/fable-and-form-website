@@ -1,13 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Asterisk,
   Check,
   Code2,
-  Command,
   Fingerprint,
   Layers3,
   Menu,
@@ -77,7 +75,7 @@ export default function Home() {
       <div className="grain" aria-hidden="true" />
       <header className="header">
         <a className="brand" href="#top" aria-label="Fable and Form home" onClick={closeMenu}>
-          <span className="brand-symbol"><Asterisk size={25} strokeWidth={2.3} /></span>
+          <span className="brand-symbol">F&amp;F</span>
           <span className="brand-name">FABLE <i>&</i> FORM</span>
         </a>
 
@@ -106,7 +104,7 @@ export default function Home() {
 
       <section className="hero section-wrap" id="top">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse" /> INDEPENDENT TECHNOLOGY & PRODUCT STUDIO</div>
+          <div className="eyebrow"><span className="pulse" /> INDEPENDENT TECHNOLOGY & PRODUCT VENTURE</div>
           <h1>Ideas are<br />everywhere.<br /><span>Make them</span><br /><em>useful.</em></h1>
           <p className="hero-description">
             We turn curiosity into considered digital products, thoughtful software
@@ -125,7 +123,7 @@ export default function Home() {
           <div className="orbit orbit-three" />
           <div className="art-core">
             <div className="core-cross"><span /><span /></div>
-            <Asterisk className="core-star" strokeWidth={1.1} />
+            <span className="core-wordmark">F&amp;F</span>
           </div>
           <div className="art-label label-a">IMAGINATION <b>↗</b></div>
           <div className="art-label label-b">INTENTION <b>↗</b></div>
@@ -203,7 +201,7 @@ export default function Home() {
       </section>
 
       <section className="manifesto section-wrap">
-        <div className="manifesto-mark"><Command size={27} /></div>
+        <div className="manifesto-mark">F&amp;F</div>
         <div className="section-kicker"><span>04</span> / THE FABLE & FORM WAY</div>
         <p>Imagination gives an idea its shape.<br /><span>Engineering gives it a reason to exist.</span></p>
         <div className="manifesto-foot"><span>IDEAS INTO USEFUL INVENTIONS.</span><span>FABLE & FORM — 2026</span></div>
@@ -215,19 +213,19 @@ export default function Home() {
           <h2>Have a problem<br />worth <em>solving?</em></h2>
           <div className="contact-aside">
             <p>Tell us what you&apos;re trying to build, improve or figure out. A thoughtful first conversation is a good place to start.</p>
-            <a className="button button-primary" href="mailto:hello@fableandform.xyz?subject=Let's%20talk%20-%20Fable%20%26%20Form">hello@fableandform.xyz <ArrowUpRight size={17} /></a>
+            <a className="button button-primary" href="mailto:fableandformstudio@gmail.com?subject=Let's%20talk%20-%20Fable%20%26%20Form">fableandformstudio@gmail.com <ArrowUpRight size={17} /></a>
             <span className="contact-note"><Check size={14} /> Open to collaborations and considered enquiries.</span>
           </div>
         </div>
       </section>
 
       <footer className="footer section-wrap">
-        <a className="brand" href="#top"><span className="brand-symbol"><Asterisk size={23} /></span><span className="brand-name">FABLE <i>&</i> FORM</span></a>
+        <a className="brand" href="#top"><span className="brand-symbol">F&amp;F</span><span className="brand-name">FABLE <i>&</i> FORM</span></a>
         <span className="footer-line">Ideas into useful inventions.</span>
         <div className="footer-links">
           <a href="https://www.linkedin.com/in/raymond-fafi/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
           <a href="https://x.com/rayoftheworld_" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a>
-          <a href="mailto:hello@fableandform.xyz">Email <ArrowUpRight size={13} /></a>
+          <a href="mailto:fableandformstudio@gmail.com">Email <ArrowUpRight size={13} /></a>
         </div>
         <span className="copyright">© 2026 FABLE & FORM. ALL RIGHTS RESERVED.</span>
       </footer>
