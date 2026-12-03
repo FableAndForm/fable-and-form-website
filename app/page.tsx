@@ -55,10 +55,10 @@ const projects = [
   {
     number: "02",
     name: "SOLL Credential",
-    category: "Credential infrastructure",
+    category: "Digital credential platform",
     description:
-      "A credential platform in development for organisations to issue and verify digital certificates, with records anchored to the Stellar network.",
-    status: "In development",
+      "A digital credential platform for organisations to manage recipients, issue certificates and support public verification. Delivered for SOLL Network’s T3 certificate batch, including bulk import, branded PDFs and ZIP export.",
+    status: "T3 delivered on staging",
     mark: "S",
     href: "https://soll-credentials.vercel.app/",
   },
