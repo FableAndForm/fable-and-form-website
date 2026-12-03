@@ -20,7 +20,7 @@ const services = [
     icon: Code2,
     title: "Software engineering",
     description:
-      "Web applications, internal tools and digital products designed around real workflows.",
+      "We design and build web applications, internal tools and digital products around real users, clear requirements and practical workflows.",
     tags: ["Web applications", "MVPs", "Integrations"],
   },
   {
@@ -28,7 +28,7 @@ const services = [
     icon: Layers3,
     title: "Product development",
     description:
-      "From a sharp problem definition to a useful, tested product people can actually use.",
+      "We help shape ideas, validate the problem, prototype solutions and develop useful products—from early concept through iterative improvement.",
     tags: ["Product strategy", "Prototyping", "SaaS"],
   },
   {
@@ -36,7 +36,7 @@ const services = [
     icon: Fingerprint,
     title: "Application security",
     description:
-      "Practical security reviews that help teams understand weaknesses and improve resilience.",
+      "Scoped reviews of web applications and APIs that identify security weaknesses, explain their impact and give development teams actionable remediation guidance.",
     tags: ["Security reviews", "Vulnerability analysis", "Hardening"],
   },
 ];
@@ -161,7 +161,7 @@ export default function Home() {
       <section className="work section-wrap" id="work">
         <div className="section-heading">
           <div><div className="section-kicker"><span>02</span> / SELECTED WORK</div><h2>Made real.</h2></div>
-          <p>Independent products and technology experiments developed by Fable & Form.</p>
+          <p>These are products we create, own and operate—not just client projects. Each starts with a real problem and is developed with room to grow.</p>
         </div>
         <div className="project-grid">
           {projects.map((project) => (
@@ -183,7 +183,7 @@ export default function Home() {
       <section className="services section-wrap" id="services">
         <div className="section-heading">
           <div><div className="section-kicker"><span>03</span> / CAPABILITIES</div><h2>Good thinking.<br /><span>Solid execution.</span></h2></div>
-          <p>Alongside our own products, we take on selected engagements where engineering, product thinking or application security can make a measurable difference.</p>
+          <p>Our products are our long-term focus. We also work with selected organisations that need a capable development partner, a product-minded technical collaborator or an independent application-security review.</p>
         </div>
         <div className="service-list">
           {services.map((service) => {
@@ -213,7 +213,7 @@ export default function Home() {
         <div className="contact-content">
           <h2>Have a problem<br />worth <em>solving?</em></h2>
           <div className="contact-aside">
-            <p>Whether you are exploring a product idea, need software built or want an independent application-security review, tell us what you are working on. We are also open to partnerships and collaborations that create practical value.</p>
+            <p>We build and operate our own digital products, collaborate with organisations on carefully selected software projects, and provide scoped application-security support. We are open to product partnerships, technology collaborations, pilot programmes and conversations with organisations that can help useful ideas reach more people.</p>
             <a className="button button-primary" href="mailto:fableandformstudio@gmail.com?subject=Let's%20talk%20-%20Fable%20%26%20Form">fableandformstudio@gmail.com <ArrowUpRight size={17} /></a>
             <span className="contact-note"><Check size={14} /> Product conversations, client enquiries and partnerships welcome.</span>
           </div>
