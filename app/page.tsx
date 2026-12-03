@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -70,6 +70,23 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
     <main className={dark ? "site theme-dark" : "site theme-light"}>
       <div className="grain" aria-hidden="true" />
@@ -79,7 +96,7 @@ export default function Home() {
           <span className="brand-name">FABLE <i>&</i> FORM</span>
         </a>
 
-        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+        <nav id="mobile-navigation" className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation" aria-hidden={!menuOpen && typeof window !== "undefined" && window.matchMedia("(max-width: 650px)").matches}>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#work" onClick={closeMenu}>Products</a>
           <a href="#services" onClick={closeMenu}>What we do</a>
@@ -96,7 +113,7 @@ export default function Home() {
             {dark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <a className="header-cta" href="#contact">Start a conversation <ArrowUpRight size={15} /></a>
-          <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle menu">
+          <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation">
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
