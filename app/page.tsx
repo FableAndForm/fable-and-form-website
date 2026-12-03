@@ -47,7 +47,7 @@ const projects = [
     name: "Tally",
     category: "Desktop software",
     description:
-      "A Windows file-organising tool built to make sorting files more deliberate, reviewable and reversible.",
+      "A free Windows file organiser that helps people sort, review and undo file changes with confidence.",
     status: "Released",
     mark: "T",
     href: "https://tallybyrayxworld.vercel.app/",
@@ -57,7 +57,7 @@ const projects = [
     name: "SOLL Credential",
     category: "Credential infrastructure",
     description:
-      "A multi-organisation credential platform for issuing and verifying digital certificates.",
+      "A credential platform in development for organisations to issue and verify digital certificates, with records anchored to the Stellar network.",
     status: "In development",
     mark: "S",
     href: "https://soll-credentials.vercel.app/",
@@ -81,7 +81,7 @@ export default function Home() {
 
         <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
           <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#work" onClick={closeMenu}>Work</a>
+          <a href="#work" onClick={closeMenu}>Products</a>
           <a href="#services" onClick={closeMenu}>What we do</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
@@ -107,8 +107,8 @@ export default function Home() {
           <div className="eyebrow"><span className="pulse" /> INDEPENDENT TECHNOLOGY & PRODUCT VENTURE</div>
           <h1>Ideas are<br />everywhere.<br /><span>Make them</span><br /><em>useful.</em></h1>
           <p className="hero-description">
-            We turn curiosity into considered digital products, thoughtful software
-            and technology that solves meaningful problems.
+            We create and operate independent digital products, build thoughtful software
+            for real-world needs, and help teams make their applications more secure.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore our work <ArrowUpRight size={17} /></a>
@@ -144,8 +144,9 @@ export default function Home() {
               That belief sits at the centre of Fable & Form.
             </p>
             <p>
-              We bring imagination and engineering together — shaping ideas into
-              practical tools, products and experiences with purpose behind every detail.
+              Fable & Form is built around two complementary pursuits: creating products of our own,
+              and working selectively with organisations that need thoughtful software or
+              practical application-security support.
             </p>
             <a className="text-link" href="#services">How we work <ArrowUpRight size={16} /></a>
           </div>
@@ -160,14 +161,14 @@ export default function Home() {
       <section className="work section-wrap" id="work">
         <div className="section-heading">
           <div><div className="section-kicker"><span>02</span> / SELECTED WORK</div><h2>Made real.</h2></div>
-          <p>A growing body of experiments, products and systems built to solve practical problems.</p>
+          <p>Independent products and technology experiments developed by Fable & Form.</p>
         </div>
         <div className="project-grid">
           {projects.map((project) => (
             <article className="project-card" key={project.name}>
               <div className="project-visual">
                 <div className="project-visual-top"><span>{project.category.toUpperCase()}</span><span>{project.number} / 02</span></div>
-                <div className="project-monogram">{project.mark}<span>®</span></div>
+                <div className="project-monogram">{project.mark}</div>
                 <div className="project-visual-bottom"><span>FABLE & FORM / PROJECT FILE</span><span>↗</span></div>
               </div>
               <div className="project-meta"><span>{project.category}</span><span className="status"><i />{project.status}</span></div>
@@ -182,7 +183,7 @@ export default function Home() {
       <section className="services section-wrap" id="services">
         <div className="section-heading">
           <div><div className="section-kicker"><span>03</span> / CAPABILITIES</div><h2>Good thinking.<br /><span>Solid execution.</span></h2></div>
-          <p>We work across the product lifecycle, combining technical delivery with a practical understanding of the problem.</p>
+          <p>Alongside our own products, we take on selected engagements where engineering, product thinking or application security can make a measurable difference.</p>
         </div>
         <div className="service-list">
           {services.map((service) => {
@@ -212,9 +213,9 @@ export default function Home() {
         <div className="contact-content">
           <h2>Have a problem<br />worth <em>solving?</em></h2>
           <div className="contact-aside">
-            <p>Tell us what you&apos;re trying to build, improve or figure out. A thoughtful first conversation is a good place to start.</p>
+            <p>Whether you are exploring a product idea, need software built or want an independent application-security review, tell us what you are working on. We are also open to partnerships and collaborations that create practical value.</p>
             <a className="button button-primary" href="mailto:fableandformstudio@gmail.com?subject=Let's%20talk%20-%20Fable%20%26%20Form">fableandformstudio@gmail.com <ArrowUpRight size={17} /></a>
-            <span className="contact-note"><Check size={14} /> Open to collaborations and considered enquiries.</span>
+            <span className="contact-note"><Check size={14} /> Product conversations, client enquiries and partnerships welcome.</span>
           </div>
         </div>
       </section>
