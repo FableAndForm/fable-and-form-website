@@ -258,8 +258,8 @@ export default function Home() {
         <a className="brand" href="#top"><span className="brand-symbol">F&amp;F</span><span className="brand-name">FABLE <i>&</i> FORM</span></a>
         <span className="footer-line">Ideas into useful inventions.</span>
         <div className="footer-links">
-          <a href="https://www.linkedin.com/in/raymond-fafi/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
-          <a href="https://x.com/rayoftheworld_" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a>
+          <a href="https://www.linkedin.com/company/fableandform/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
+          <a href="https://x.com/fableandformhq" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a>
           <a href="mailto:fableandformstudio@gmail.com">Email <ArrowUpRight size={13} /></a>
         </div>
         <span className="copyright">© 2026 FABLE & FORM. ALL RIGHTS RESERVED.</span>
