@@ -1,13 +1,11 @@
-﻿"use client";
+"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Asterisk,
   Check,
   Code2,
-  Command,
   Fingerprint,
   Layers3,
   Menu,
@@ -22,7 +20,7 @@ const services = [
     icon: Code2,
     title: "Software engineering",
     description:
-      "Web applications, internal tools and digital products designed around real workflows.",
+      "We design and build web applications, internal tools and digital products around real users, clear requirements and practical workflows.",
     tags: ["Web applications", "MVPs", "Integrations"],
   },
   {
@@ -30,7 +28,7 @@ const services = [
     icon: Layers3,
     title: "Product development",
     description:
-      "From a sharp problem definition to a useful, tested product people can actually use.",
+      "We help shape ideas, validate the problem, prototype solutions and develop useful products—from early concept through iterative improvement.",
     tags: ["Product strategy", "Prototyping", "SaaS"],
   },
   {
@@ -38,7 +36,7 @@ const services = [
     icon: Fingerprint,
     title: "Application security",
     description:
-      "Practical security reviews that help teams understand weaknesses and improve resilience.",
+      "Scoped reviews of web applications and APIs that identify security weaknesses, explain their impact and give development teams actionable remediation guidance.",
     tags: ["Security reviews", "Vulnerability analysis", "Hardening"],
   },
 ];
@@ -49,7 +47,7 @@ const projects = [
     name: "Tally",
     category: "Desktop software",
     description:
-      "A Windows file-organising tool built to make sorting files more deliberate, reviewable and reversible.",
+      "A free Windows file organiser that helps people sort, review and undo file changes with confidence.",
     status: "Released",
     mark: "T",
     href: "https://tallybyrayxworld.vercel.app/",
@@ -57,10 +55,10 @@ const projects = [
   {
     number: "02",
     name: "SOLL Credential",
-    category: "Credential infrastructure",
+    category: "Digital credential platform",
     description:
-      "A multi-organisation credential platform for issuing and verifying digital certificates.",
-    status: "In development",
+      "A digital credential platform for organisations to manage recipients, issue certificates and support public verification. Delivered for SOLL Network’s T3 certificate batch, including bulk import, branded PDFs and ZIP export.",
+    status: "T3 delivered on staging",
     mark: "S",
     href: "https://soll-credentials.vercel.app/",
   },
@@ -82,18 +80,35 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
     <main className={dark ? "site theme-dark" : "site theme-light"}>
       <div className="grain" aria-hidden="true" />
       <header className="header">
         <a className="brand" href="#top" aria-label="Fable and Form home" onClick={closeMenu}>
-          <span className="brand-symbol"><Asterisk size={25} strokeWidth={2.3} /></span>
+          <span className="brand-symbol">F&amp;F</span>
           <span className="brand-name">FABLE <i>&</i> FORM</span>
         </a>
 
-        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+        <nav id="mobile-navigation" className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
           <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#work" onClick={closeMenu}>Work</a>
+          <a href="#work" onClick={closeMenu}>Products</a>
           <a href="#services" onClick={closeMenu}>What we do</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
@@ -108,7 +123,7 @@ export default function Home() {
             {dark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <a className="header-cta" href="#contact">Start a conversation <ArrowUpRight size={15} /></a>
-          <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle menu">
+          <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation">
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -116,11 +131,11 @@ export default function Home() {
 
       <section className="hero section-wrap" id="top">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse" /> INDEPENDENT TECHNOLOGY & PRODUCT STUDIO</div>
+          <div className="eyebrow"><span className="pulse" /> INDEPENDENT TECHNOLOGY & PRODUCT VENTURE</div>
           <h1>Ideas are<br />everywhere.<br /><span>Make them</span><br /><em>useful.</em></h1>
           <p className="hero-description">
-            We turn curiosity into considered digital products, thoughtful software
-            and technology that solves meaningful problems.
+            We create and operate independent digital products, build thoughtful software
+            for real-world needs, and help teams make their applications more secure.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore our work <ArrowUpRight size={17} /></a>
@@ -135,7 +150,7 @@ export default function Home() {
           <div className="orbit orbit-three" />
           <div className="art-core">
             <div className="core-cross"><span /><span /></div>
-            <Asterisk className="core-star" strokeWidth={1.1} />
+            <span className="core-wordmark">F&amp;F</span>
           </div>
           <div className="art-label label-a">IMAGINATION <b>↗</b></div>
           <div className="art-label label-b">INTENTION <b>↗</b></div>
@@ -156,8 +171,9 @@ export default function Home() {
               That belief sits at the centre of Fable & Form.
             </p>
             <p>
-              We bring imagination and engineering together — shaping ideas into
-              practical tools, products and experiences with purpose behind every detail.
+              Fable & Form is built around two complementary pursuits: creating products of our own,
+              and working selectively with organisations that need thoughtful software or
+              practical application-security support.
             </p>
             <a className="text-link" href="#services">How we work <ArrowUpRight size={16} /></a>
           </div>
@@ -172,7 +188,7 @@ export default function Home() {
       <section className="work section-wrap" id="work">
         <div className="section-heading">
           <div><div className="section-kicker"><span>02</span> / SELECTED WORK</div><h2>Made real.</h2></div>
-          <p>A growing body of experiments, products and systems built to solve practical problems.</p>
+          <p>These are products we create, own and operate—not just client projects. Each starts with a real problem and is developed with room to grow.</p>
         </div>
         <div className="project-grid">
           {projects.map((project) => (
@@ -201,7 +217,7 @@ export default function Home() {
       <section className="services section-wrap" id="services">
         <div className="section-heading">
           <div><div className="section-kicker"><span>03</span> / CAPABILITIES</div><h2>Good thinking.<br /><span>Solid execution.</span></h2></div>
-          <p>We work across the product lifecycle, combining technical delivery with a practical understanding of the problem.</p>
+          <p>Our products are our long-term focus. We also work with selected organisations that need a capable development partner, a product-minded technical collaborator or an independent application-security review.</p>
         </div>
         <div className="service-list">
           {services.map((service) => {
@@ -220,7 +236,7 @@ export default function Home() {
       </section>
 
       <section className="manifesto section-wrap">
-        <div className="manifesto-mark"><Command size={27} /></div>
+        <div className="manifesto-mark">F&amp;F</div>
         <div className="section-kicker"><span>04</span> / THE FABLE & FORM WAY</div>
         <p>Imagination gives an idea its shape.<br /><span>Engineering gives it a reason to exist.</span></p>
         <div className="manifesto-foot"><span>IDEAS INTO USEFUL INVENTIONS.</span><span>FABLE & FORM — 2026</span></div>
@@ -231,25 +247,24 @@ export default function Home() {
         <div className="contact-content">
           <h2>Have a problem<br />worth <em>solving?</em></h2>
           <div className="contact-aside">
-            <p>Tell us what you&apos;re trying to build, improve or figure out. A thoughtful first conversation is a good place to start.</p>
-            <a className="button button-primary" href="mailto:hello@fableandform.xyz?subject=Let's%20talk%20-%20Fable%20%26%20Form">hello@fableandform.xyz <ArrowUpRight size={17} /></a>
-            <span className="contact-note"><Check size={14} /> Open to collaborations and considered enquiries.</span>
+            <p>We build and operate our own digital products, collaborate with organisations on carefully selected software projects, and provide scoped application-security support. We are open to product partnerships, technology collaborations, pilot programmes and conversations with organisations that can help useful ideas reach more people.</p>
+            <a className="button button-primary" href="mailto:fableandformstudio@gmail.com?subject=Let's%20talk%20-%20Fable%20%26%20Form">fableandformstudio@gmail.com <ArrowUpRight size={17} /></a>
+            <span className="contact-note"><Check size={14} /> Product conversations, client enquiries and partnerships welcome.</span>
           </div>
         </div>
       </section>
 
       <footer className="footer section-wrap">
-        <a className="brand" href="#top"><span className="brand-symbol"><Asterisk size={23} /></span><span className="brand-name">FABLE <i>&</i> FORM</span></a>
+        <a className="brand" href="#top"><span className="brand-symbol">F&amp;F</span><span className="brand-name">FABLE <i>&</i> FORM</span></a>
         <span className="footer-line">Ideas into useful inventions.</span>
         <div className="footer-links">
           <a href="https://www.linkedin.com/in/raymond-fafi/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
           <a href="https://x.com/rayoftheworld_" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a>
-          <a href="mailto:hello@fableandform.xyz">Email <ArrowUpRight size={13} /></a>
+          <a href="mailto:fableandformstudio@gmail.com">Email <ArrowUpRight size={13} /></a>
         </div>
         <span className="copyright">© 2026 FABLE & FORM. ALL RIGHTS RESERVED.</span>
       </footer>
     </main>
   );
 }
-
 
