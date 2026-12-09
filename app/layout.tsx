@@ -42,21 +42,12 @@ export const metadata: Metadata = {
     siteName: "Fable & Form",
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "/fable-and-form-social-card.png",
-        width: 1200,
-        height: 627,
-        alt: "Fable & Form",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Fable & Form — Ideas into useful inventions",
     description:
       "Independent software, product development and application security.",
-    images: ["/fable-and-form-social-card.png"],
   },
 };
 
