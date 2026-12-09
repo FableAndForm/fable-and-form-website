@@ -64,6 +64,16 @@ const projects = [
     mark: "S",
     href: "https://soll-credentials.vercel.app/",
   },
+  {
+    number: "03",
+    name: "Infrinx",
+    category: "Developer security",
+    description:
+      "A local CLI for exposed secret detection, dependency advisory matching and developer-ready security reports.",
+    status: "In development",
+    mark: "I",
+    href: "/products/infrinx",
+  },
 ];
 
 export default function Home() {
@@ -168,14 +178,21 @@ export default function Home() {
           {projects.map((project) => (
             <article className="project-card" key={project.name}>
               <div className="project-visual">
-                <div className="project-visual-top"><span>{project.category.toUpperCase()}</span><span>{project.number} / 02</span></div>
+                <div className="project-visual-top"><span>{project.category.toUpperCase()}</span><span>{project.number} / 03</span></div>
                 <div className="project-monogram">{project.mark}<span>®</span></div>
                 <div className="project-visual-bottom"><span>FABLE & FORM / PROJECT FILE</span><span>↗</span></div>
               </div>
               <div className="project-meta"><span>{project.category}</span><span className="status"><i />{project.status}</span></div>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
-              <a className="text-link" href={project.href} target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={16} /></a>
+              <a
+                className="text-link"
+                href={project.href}
+                target={project.href.startsWith("http") ? "_blank" : undefined}
+                rel={project.href.startsWith("http") ? "noreferrer" : undefined}
+              >
+                Explore project <ArrowUpRight size={16} />
+              </a>
             </article>
           ))}
         </div>
