@@ -30,21 +30,12 @@ export const metadata: Metadata = {
       "Local secret scanning and dependency vulnerability intelligence for developers.",
     url: "https://fableandform.xyz/products/infrinx",
     type: "website",
-    images: [
-      {
-        url: "/fable-and-form-social-card.png",
-        width: 1200,
-        height: 627,
-        alt: "Infrinx by Fable & Form",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Infrinx — Security visibility for the software you build",
     description:
       "Local secret scanning and dependency vulnerability intelligence for developers.",
-    images: ["/fable-and-form-social-card.png"],
   },
 };
 
