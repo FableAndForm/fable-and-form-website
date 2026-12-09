@@ -69,8 +69,8 @@ const organizationJsonLd = {
   description:
     "Independent technology and product company building software and secure systems.",
   sameAs: [
-    "https://www.linkedin.com/in/raymond-fafi/",
-    "https://x.com/rayoftheworld_",
+    "https://www.linkedin.com/company/fableandform/",
+    "https://x.com/fableandformhq",
   ],
 };
 
